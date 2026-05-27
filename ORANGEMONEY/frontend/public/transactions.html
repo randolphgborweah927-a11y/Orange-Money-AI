@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transactions | Orange Money AI Shield</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../src/css/style.css" />
+  </head>
+  <body class="bg-slate-950 text-slate-100">
+    <div class="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(249,115,22,0.2),_transparent_25%),linear-gradient(to_bottom,_#020617,_#111827)]">
+      <div class="mx-auto grid min-h-screen max-w-7xl gap-6 px-6 py-6 lg:grid-cols-[280px_1fr]">
+        <aside class="space-y-8 rounded-[2.5rem] border border-slate-800/80 bg-slate-900/85 p-6 shadow-2xl shadow-slate-950/20">
+          <div class="mb-8 flex flex-col gap-3">
+            <a href="dashboard.html" class="inline-flex items-center gap-3 text-white">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-orange-500 text-xl font-black shadow-lg shadow-orange-500/20">O</span>
+              <div>
+                <p class="text-lg font-semibold">Orange Money AI Shield</p>
+                <p class="text-sm text-slate-400">Liberia fraud ops</p>
+              </div>
+            </a>
+          </div>
+          <nav class="space-y-2 text-sm text-slate-300">
+            <a href="dashboard.html" class="block rounded-3xl px-5 py-4 transition hover:bg-slate-800/80">Dashboard</a>
+            <a href="transactions.html" class="block rounded-3xl bg-orange-500/15 px-5 py-4 font-semibold text-white transition">Transactions</a>
+            <a href="alerts.html" class="block rounded-3xl px-5 py-4 transition hover:bg-slate-800/80">Fraud Alerts</a>
+            <a href="verify.html" class="block rounded-3xl px-5 py-4 transition hover:bg-slate-800/80">Screenshot Verification</a>
+            <a href="chat.html" class="block rounded-3xl px-5 py-4 transition hover:bg-slate-800/80">AI Assistant</a>
+            <a href="reports.html" class="block rounded-3xl px-5 py-4 transition hover:bg-slate-800/80">Scam Reports</a>
+            <a href="admin.html" class="block rounded-3xl px-5 py-4 transition hover:bg-slate-800/80">Admin</a>
+          </nav>
+        </aside>
+
+        <section class="space-y-8">
+          <div class="flex flex-col gap-3 xl:flex-row xl:items-end xl:justify-between">
+            <div>
+              <p class="text-sm uppercase tracking-[0.3em] text-orange-300">Transactions</p>
+              <h1 class="mt-3 text-4xl font-semibold text-white">Monitor suspicious transfers.</h1>
+              <p class="mt-3 text-slate-400">Review incoming and outgoing payments with risk classification and fraud indicators.</p>
+            </div>
+            <div class="flex flex-wrap gap-3 text-sm text-slate-300">
+              <a href="verify.html" class="rounded-full border border-slate-700 px-5 py-3 transition hover:border-orange-400">Verify screenshot</a>
+              <button onclick="showToast('Loading recent transactions...')" class="rounded-full bg-orange-500 px-5 py-3 text-slate-950 transition hover:bg-orange-400">Refresh</button>
+            </div>
+          </div>
+
+          <div class="overflow-hidden rounded-[2rem] border border-slate-800/80 bg-slate-900/85 shadow-2xl shadow-slate-950/20">
+            <div class="border-b border-slate-800/90 bg-slate-950/90 px-6 py-5">
+              <p class="text-sm uppercase tracking-[0.3em] text-orange-300">Latest transactions</p>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="min-w-full border-collapse text-left text-sm">
+                <thead class="bg-slate-950/90 text-slate-400">
+                  <tr>
+                    <th class="px-6 py-4 font-medium">Transaction</th>
+                    <th class="px-6 py-4 font-medium">Amount</th>
+                    <th class="px-6 py-4 font-medium">Account</th>
+                    <th class="px-6 py-4 font-medium">Risk</th>
+                    <th class="px-6 py-4 font-medium">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/90">
+                  <tr class="hover:bg-slate-950/80">
+                    <td class="px-6 py-5 text-slate-200">Transfer to operator</td>
+                    <td class="px-6 py-5 text-orange-300">$1,200</td>
+                    <td class="px-6 py-5 text-slate-300">Wallet 0203</td>
+                    <td class="px-6 py-5 text-amber-300">Medium</td>
+                    <td class="px-6 py-5 text-emerald-300">Completed</td>
+                  </tr>
+                  <tr class="hover:bg-slate-950/80">
+                    <td class="px-6 py-5 text-slate-200">Failed login callback</td>
+                    <td class="px-6 py-5 text-orange-300">$0</td>
+                    <td class="px-6 py-5 text-slate-300">User 640</td>
+                    <td class="px-6 py-5 text-red-400">High</td>
+                    <td class="px-6 py-5 text-red-300">Flagged</td>
+                  </tr>
+                  <tr class="hover:bg-slate-950/80">
+                    <td class="px-6 py-5 text-slate-200">Merchant payout</td>
+                    <td class="px-6 py-5 text-orange-300">$560</td>
+                    <td class="px-6 py-5 text-slate-300">Agent 332</td>
+                    <td class="px-6 py-5 text-emerald-300">Low</td>
+                    <td class="px-6 py-5 text-emerald-300">Processed</td>
+                  </tr>
+                  <tr class="hover:bg-slate-950/80">
+                    <td class="px-6 py-5 text-slate-200">Rapid transfers</td>
+                    <td class="px-6 py-5 text-orange-300">$2,900</td>
+                    <td class="px-6 py-5 text-slate-300">Wallet 893</td>
+                    <td class="px-6 py-5 text-red-400">Critical</td>
+                    <td class="px-6 py-5 text-red-300">Review</td>
+                  </tr>
+                  <tr class="hover:bg-slate-950/80">
+                    <td class="px-6 py-5 text-slate-200">Successful merchant sale</td>
+                    <td class="px-6 py-5 text-orange-300">$180</td>
+                    <td class="px-6 py-5 text-slate-300">Vendor 221</td>
+                    <td class="px-6 py-5 text-emerald-300">Low</td>
+                    <td class="px-6 py-5 text-emerald-300">Completed</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid gap-6 lg:grid-cols-2">
+            <div class="rounded-[2rem] border border-slate-800/80 bg-slate-900/85 p-6 shadow-2xl shadow-slate-950/20">
+              <p class="text-sm uppercase tracking-[0.3em] text-orange-300">Transaction health</p>
+              <h2 class="mt-4 text-2xl font-semibold text-white">Real-time scanning</h2>
+              <p class="mt-3 text-slate-400">The platform analyzes transaction velocity, account behavior, and unusual transfer destinations to score each payment.</p>
+            </div>
+            <div class="rounded-[2rem] border border-slate-800/80 bg-slate-900/85 p-6 shadow-2xl shadow-slate-950/20">
+              <p class="text-sm uppercase tracking-[0.3em] text-orange-300">Analytics</p>
+              <h2 class="mt-4 text-2xl font-semibold text-white">Suspicious amount detection</h2>
+              <p class="mt-3 text-slate-400">High-value transfers and repeated withdrawals are highlighted for analyst review immediately.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div id="toast" class="pointer-events-none fixed bottom-6 right-6 z-50 hidden max-w-sm rounded-3xl border border-orange-400/20 bg-slate-950/95 p-4 text-sm text-slate-100 shadow-2xl shadow-orange-500/20 backdrop-blur-xl"></div>
+    <script type="module" src="../src/js/app.js"></script>
+  </body>
+</html>

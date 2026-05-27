@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | Orange Money AI Shield</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../src/css/style.css" />
+  </head>
+  <body class="bg-slate-950 text-slate-100">
+    <main class="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(249,115,22,0.18),_transparent_30%),linear-gradient(to_bottom,_#020617,_#111827)]">
+      <header class="mx-auto max-w-7xl px-6 py-6">
+        <a href="index.html" class="flex items-center gap-3 text-white">
+          <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-orange-500 text-2xl font-black shadow-lg shadow-orange-500/20">O</span>
+          <div>
+            <p class="text-lg font-semibold">Orange Money AI Shield</p>
+            <p class="text-sm text-slate-400">Secure logging for Liberia.</p>
+          </div>
+        </a>
+      </header>
+
+      <section class="mx-auto flex min-h-[calc(100vh-120px)] max-w-5xl items-center justify-center px-6 py-10">
+        <div class="w-full rounded-[2rem] border border-slate-800/80 bg-slate-900/85 p-10 shadow-2xl shadow-orange-500/5 backdrop-blur-xl sm:p-12">
+          <div class="mb-10 flex flex-col gap-3 text-center">
+            <p class="text-sm uppercase tracking-[0.3em] text-orange-300">Login securely</p>
+            <h1 class="text-4xl font-semibold text-white">Access your AI Shield dashboard.</h1>
+            <p class="text-slate-400">Monitor suspicious activity, view alerts, and validate transactions from one secure access point.</p>
+          </div>
+
+          <form id="loginForm" class="space-y-6">
+            <div>
+              <label class="mb-2 block text-sm font-medium text-slate-300">Email address</label>
+              <input type="email" id="loginEmail" required class="w-full rounded-3xl border border-slate-800 bg-slate-950/80 px-4 py-4 text-slate-100 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-400/20" placeholder="you@example.com" />
+            </div>
+            <div>
+              <label class="mb-2 block text-sm font-medium text-slate-300">Password</label>
+              <input type="password" id="loginPassword" required class="w-full rounded-3xl border border-slate-800 bg-slate-950/80 px-4 py-4 text-slate-100 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-400/20" placeholder="••••••••" />
+            </div>
+            <button type="submit" class="w-full rounded-full bg-orange-500 px-6 py-4 text-base font-semibold text-slate-950 transition hover:bg-orange-400">Sign in</button>
+          </form>
+
+          <div class="mt-8 flex items-center justify-between text-sm text-slate-500">
+            <p>New to AI Shield?</p>
+            <a href="register.html" class="font-semibold text-orange-400 hover:text-orange-300">Create an account</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div id="toast" class="pointer-events-none fixed bottom-6 right-6 z-50 hidden max-w-sm rounded-3xl border border-orange-400/20 bg-slate-950/95 p-4 text-sm text-slate-100 shadow-2xl shadow-orange-500/20 backdrop-blur-xl"></div>
+    <script type="module" src="../src/js/auth.js"></script>
+  </body>
+</html>

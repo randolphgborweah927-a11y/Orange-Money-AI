@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fraud Alerts | Orange Money AI Shield</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../src/css/style.css" />
+  </head>
+  <body class="bg-slate-950 text-slate-100">
+    <div class="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(249,115,22,0.2),_transparent_25%),linear-gradient(to_bottom,_#020617,_#111827)]">
+      <div class="mx-auto grid min-h-screen max-w-7xl gap-6 px-6 py-6 lg:grid-cols-[280px_1fr]">
+        <aside class="space-y-8 rounded-[2.5rem] border border-slate-800/80 bg-slate-900/85 p-6 shadow-2xl shadow-slate-950/20">
+          <div class="mb-8 flex flex-col gap-3">
+            <a href="dashboard.html" class="inline-flex items-center gap-3 text-white">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-orange-500 text-xl font-black shadow-lg shadow-orange-500/20">O</span>
+              <div>
+                <p class="text-lg font-semibold">Orange Money AI Shield</p>
+                <p class="text-sm text-slate-400">Liberia fraud ops</p>
+              </div>
+            </a>
+          </div>
+          <nav class="space-y-2 text-sm text-slate-300">
+            <a href="dashboard.html" class="block rounded-3xl px-5 py-4 transition hover:bg-slate-800/80">Dashboard</a>
+            <a href="transactions.html" class="block rounded-3xl px-5 py-4 transition hover:bg-slate-800/80">Transactions</a>
+            <a href="alerts.html" class="block rounded-3xl bg-orange-500/15 px-5 py-4 font-semibold text-white transition">Fraud Alerts</a>
+            <a href="verify.html" class="block rounded-3xl px-5 py-4 transition hover:bg-slate-800/80">Screenshot Verification</a>
+            <a href="chat.html" class="block rounded-3xl px-5 py-4 transition hover:bg-slate-800/80">AI Assistant</a>
+            <a href="reports.html" class="block rounded-3xl px-5 py-4 transition hover:bg-slate-800/80">Scam Reports</a>
+            <a href="admin.html" class="block rounded-3xl px-5 py-4 transition hover:bg-slate-800/80">Admin</a>
+          </nav>
+        </aside>
+
+        <section class="space-y-8">
+          <div>
+            <p class="text-sm uppercase tracking-[0.3em] text-orange-300">Fraud alerts</p>
+            <h1 class="mt-3 text-4xl font-semibold text-white">Investigate suspicious activity.</h1>
+            <p class="mt-3 text-slate-400">Each alert includes transaction context, risk drivers, and recommended next steps for your fraud team.</p>
+          </div>
+
+          <div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            <article class="rounded-[2rem] border border-slate-800/80 bg-slate-900/85 p-6 shadow-2xl shadow-slate-950/20">
+              <div class="flex items-center justify-between gap-3">
+                <p class="text-sm uppercase tracking-[0.3em] text-orange-300">Critical</p>
+                <span class="rounded-full bg-red-500/15 px-3 py-1 text-sm text-red-300">Review</span>
+              </div>
+              <h2 class="mt-4 text-xl font-semibold text-white">Rapid transaction burst</h2>
+              <p class="mt-3 text-slate-400">Multiple transfers within two minutes from a merchant account.</p>
+            </article>
+            <article class="rounded-[2rem] border border-slate-800/80 bg-slate-900/85 p-6 shadow-2xl shadow-slate-950/20">
+              <div class="flex items-center justify-between gap-3">
+                <p class="text-sm uppercase tracking-[0.3em] text-orange-300">High</p>
+                <span class="rounded-full bg-amber-500/15 px-3 py-1 text-sm text-amber-200">Verify</span>
+              </div>
+              <h2 class="mt-4 text-xl font-semibold text-white">Suspicious routed payment</h2>
+              <p class="mt-3 text-slate-400">Destination account is newly registered and unusual for the sender.</p>
+            </article>
+            <article class="rounded-[2rem] border border-slate-800/80 bg-slate-900/85 p-6 shadow-2xl shadow-slate-950/20">
+              <div class="flex items-center justify-between gap-3">
+                <p class="text-sm uppercase tracking-[0.3em] text-orange-300">Medium</p>
+                <span class="rounded-full bg-orange-500/15 px-3 py-1 text-sm text-orange-200">Monitor</span>
+              </div>
+              <h2 class="mt-4 text-xl font-semibold text-white">Edited screenshot claim</h2>
+              <p class="mt-3 text-slate-400">User-submitted payment proof may have altered transaction details.</p>
+            </article>
+          </div>
+
+          <div class="rounded-[2rem] border border-slate-800/80 bg-slate-900/85 p-6 shadow-2xl shadow-slate-950/20">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <p class="text-sm uppercase tracking-[0.3em] text-orange-300">Alert feed</p>
+                <h2 class="mt-3 text-2xl font-semibold text-white">Today's suspicious events</h2>
+              </div>
+              <button onclick="showToast('Alerts refreshed successfully')" class="rounded-full bg-orange-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-orange-400">Refresh feed</button>
+            </div>
+
+            <div class="mt-8 space-y-4">
+              <div class="rounded-3xl border border-slate-800/90 bg-slate-950/80 p-5">
+                <div class="flex items-center justify-between gap-4">
+                  <div>
+                    <p class="text-base font-semibold text-white">Wallet 5627</p>
+                    <p class="mt-2 text-sm text-slate-400">Unusual login pattern and high-value outbound transfer.</p>
+                  </div>
+                  <span class="rounded-full bg-red-500/15 px-3 py-1 text-sm text-red-300">Critical</span>
+                </div>
+              </div>
+              <div class="rounded-3xl border border-slate-800/90 bg-slate-950/80 p-5">
+                <div class="flex items-center justify-between gap-4">
+                  <div>
+                    <p class="text-base font-semibold text-white">Agent 114</p>
+                    <p class="mt-2 text-sm text-slate-400">Multiple failed receipts and inconsistent payer details.</p>
+                  </div>
+                  <span class="rounded-full bg-amber-500/15 px-3 py-1 text-sm text-amber-200">High</span>
+                </div>
+              </div>
+              <div class="rounded-3xl border border-slate-800/90 bg-slate-950/80 p-5">
+                <div class="flex items-center justify-between gap-4">
+                  <div>
+                    <p class="text-base font-semibold text-white">Vendor 909</p>
+                    <p class="mt-2 text-sm text-slate-400">Repeated screenshot uploads with altered payment amounts.</p>
+                  </div>
+                  <span class="rounded-full bg-orange-500/15 px-3 py-1 text-sm text-orange-200">Medium</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div id="toast" class="pointer-events-none fixed bottom-6 right-6 z-50 hidden max-w-sm rounded-3xl border border-orange-400/20 bg-slate-950/95 p-4 text-sm text-slate-100 shadow-2xl shadow-orange-500/20 backdrop-blur-xl"></div>
+    <script type="module" src="../src/js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "orange-money-ai-shield-frontend",
+  "version": "1.0.0",
+  "description": "HTML/CSS/JS frontend for Orange Money AI Shield.",
+  "scripts": {
+    "start": "lite-server --baseDir=\".\" --browser=default"
+  },
+  "devDependencies": {
+    "lite-server": "^2.6.1"
+  }
+}
